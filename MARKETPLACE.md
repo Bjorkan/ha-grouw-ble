@@ -34,7 +34,7 @@ the mower BLE protocol.
 | Single component | `custom_components/grouw_ble_mower/` with Python code and assets; no secondary Marketplace domain |
 | Domain continuity | `grouw_ble_mower` unchanged to preserve existing HA installations and entity identifiers |
 | Installable package | `__init__.py`, manifest, config flow, platforms, locales and brand images inside installable folder |
-| `hacs.json` | Root name and minimum HA version 2024.9.0; no irrelevant layout flags or ignored legacy key `render_readme` |
+| `hacs.json` | Root name and minimum HA version 2024.11.0; no irrelevant layout flags or ignored legacy key `render_readme` |
 | Version | Manifest `1.3.1` matches `pyproject.toml` and `uv.lock`; publish GitHub Release with same tag |
 | Required manifest | HTTPS documentation, issue tracker, code owner, domain/name, version, sorted manifest keys |
 | Integration type | `device`: one Grouw BLE mower per config entry |
@@ -64,8 +64,9 @@ Home Assistant reads the included `translations/*.json` files.
 - [ ] [HACS action](https://github.com/Bjorkan/ha-grouw-ble/actions/workflows/validate_hacs.yaml) succeeds on **final commit**, `category: integration`, **no ignored checks**. Its ten checks cover repository issues, info, topics, description, archive status, license, manifest, brand images, integration categories and `hacs.json`.
 - [ ] [Hassfest](https://github.com/Bjorkan/ha-grouw-ble/actions/workflows/validate_hassfest.yaml) succeeds on **final commit**, including metadata and translations.
 - [ ] [Unit tests, Ruff and package regression tests](https://github.com/Bjorkan/ha-grouw-ble/actions/workflows/test_unit.yaml) succeed on **final commit**.
-- [ ] Test fresh Marketplace installation **from a published GitHub Release**, automatic PyPI dependency installation, Bluetooth discovery and manual setup on a real supported mower.
-- [ ] Verify `homeassistant: 2024.9.0` with a **real runtime** before claiming full backwards compatibility. The former `2024.1.0` minimum was invalid: this integration imports `LawnMowerActivity.RETURNING`, introduced in [Core 2024.9](https://developers.home-assistant.io/blog/2024/08/23/lawn-mower-activity-returning/). Confirmed absent in Core 2024.1 and present in Core 2024.9 source.
+- [ ] On current Home Assistant, install the candidate **from a published GitHub Release** through Marketplace. Verify automatic PyPI dependency installation, discovery/manual setup, and the first read-only refresh on a real supported mower.
+- [ ] On a test installation with a known Bluetooth proxy, temporarily disconnect it, reconnect it, and confirm fresh mower state returns. Add circuit/control tests only with verified protocol semantics; do not map Pause to STOP without evidence distinguishing them.
+- [ ] Check the `2024.11.0` dependency floor in a clean runtime before claiming full backwards compatibility. Earlier Core versions pin `bleak-retry-connector` to 3.5.0, below pyGrouw 0.1.4.1's minimum of 3.6.0. Core 2024.9 introduced the required returning activity, but that alone does not establish a working dependency floor.
 - [ ] Test integration compatibility with an upcoming Home Assistant beta; monitor core API deprecation announcements.
 
 ## Publishing GitHub Release 1.3.1
@@ -102,6 +103,6 @@ Home Assistant reads the included `translations/*.json` files.
    catalog update/removal procedure; do not just delete a listed repository.
 
 **Still unverified:** Home Assistant Marketplace installation on a running HA
-instance, physical BLE mower operation, claimed 2024.9 version floor, new
+instance, physical BLE mower operation, physical validation at the 2024.11 version floor, new
 GitHub Release 1.3.1 (not yet published) and upstream catalog approval.
 Automated passing checks alone cannot prove any of these.

@@ -23,9 +23,32 @@ class _Entry:
     options: dict[str, Any] = {}
     data = {CONF_ADDRESS: "AA:BB:CC:DD:EE:FF", "name": "Test mower"}
 
+    def async_on_unload(self, callback: Any) -> None:
+        """Accept cleanup callbacks without starting a Home Assistant instance."""
+
 
 class _Hass:
     pass
+
+
+def test_coordinator_keeps_entry_with_legacy_constructor(monkeypatch: Any) -> None:
+    """The Home Assistant 2024.9 coordinator accepted no config_entry keyword."""
+    from custom_components.grouw_ble_mower import coordinator as coordinator_module
+
+    def legacy_init(
+        self: Any, hass: Any, logger: Any, *, name: str, update_interval: timedelta
+    ) -> None:
+        self.hass = hass
+
+    monkeypatch.setattr(coordinator_module, "_COORDINATOR_ACCEPTS_CONFIG_ENTRY", False)
+    monkeypatch.setattr(
+        coordinator_module.DataUpdateCoordinator, "__init__", legacy_init
+    )
+    entry = _Entry()
+
+    coordinator = GrouwMowerCoordinator(_Hass(), entry, "AA:BB:CC:DD:EE:FF", None)
+
+    assert coordinator.config_entry is entry
 
 
 def test_recent_command_does_not_create_a_false_success_poll() -> None:

@@ -4,12 +4,6 @@ from __future__ import annotations
 
 from unittest.mock import AsyncMock, patch
 
-import pytest
-
-pytest.importorskip("pytest_homeassistant_custom_component")
-
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from custom_components.grouw_ble_mower.config_flow import (
     _has_supported_service_uuid,
     _is_supported_bluetooth_name,
@@ -27,6 +21,7 @@ from homeassistant.components import bluetooth
 from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from tests.ha_compat import MockConfigEntry
 
 
 def test_supported_bluetooth_names_include_daye_app_device_name() -> None:

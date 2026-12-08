@@ -6,7 +6,7 @@
     "abandonments:recommended",
     "security:openssf-scorecard"
   ],
-  "enabledManagers": ["pep621", "github-actions", "custom.regex"],
+  "enabledManagers": ["pep621", "pip_requirements", "github-actions", "custom.regex"],
   "dependencyDashboard": true,
   "labels": ["dependencies"],
   "rangeStrategy": "bump",
@@ -41,6 +41,12 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Refresh the current Home Assistant test lane through a reviewed PR",
+      "matchPackageNames": ["pytest-homeassistant"],
+      "minimumReleaseAge": null,
+      "automerge": false
+    },
     {
       "description": "Group both exact pygrouw pins; require review for every library update",
       "matchPackageNames": ["pygrouw"],

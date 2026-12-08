@@ -6,16 +6,13 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-pytest.importorskip("pytest_homeassistant_custom_component")
-
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from custom_components.grouw_ble_mower import async_setup_entry
 from custom_components.grouw_ble_mower.const import CONF_ADDRESS, CONF_PIN, DOMAIN
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from tests.ha_compat import MockConfigEntry
 
 
 async def test_setup_unload_entry(

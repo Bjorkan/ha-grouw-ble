@@ -1,0 +1,2 @@
+# The official fixture package pins the matching Home Assistant Core release.
+pytest-homeassistant[bluetooth]==2026.12.1

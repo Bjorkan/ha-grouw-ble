@@ -109,8 +109,9 @@ uppdatering.
 ### HACS (Home Assistant före 2026.11)
 
 HACS måste redan vara installerat i Home Assistant.
-**Grouw Mower 1.3.1 kräver Home Assistant 2024.9 eller senare** eftersom
-integrationen använder gräsklipparaktiviteten för återvändande som infördes då.
+**Grouw Mower 1.3.1 kräver Home Assistant 2024.11 eller senare.** Tidigare
+versioner låser Bluetooth-biblioteket för återförsök till en version som är för
+gammal för pyGrouw 0.1.4.1.
 
 Öppna detta repository i HACS:
 
