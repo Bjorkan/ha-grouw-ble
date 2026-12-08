@@ -14,9 +14,6 @@ from typing import Any
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-local_pygrouw = Path(__file__).resolve().parents[2] / "pyGrouw" / "src"
-if local_pygrouw.exists():
-    sys.path.insert(0, str(local_pygrouw))
 
 
 def _install_module(name: str) -> types.ModuleType:
