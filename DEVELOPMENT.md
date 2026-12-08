@@ -75,6 +75,10 @@ The app writes and subscribes to characteristic:
 
 ## Home Assistant Rules
 
+The coordinator passes its config entry explicitly when the host API accepts
+it and falls back to the older constructor on Home Assistant 2024.9. See
+[TESTING.md](TESTING.md#ci-and-hassfest) for the two verified test environments.
+
 - Use Home Assistant Bluetooth APIs. Do not start a standalone scanner.
 - Resolve outgoing connections with
   `async_ble_device_from_address(..., connectable=True)`.

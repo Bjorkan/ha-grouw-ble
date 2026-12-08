@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
+from inspect import signature
 import logging
 from typing import Any, TypeVar
 
@@ -41,6 +42,10 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+# Home Assistant 2024.9 did not accept the explicit config_entry keyword.
+_COORDINATOR_ACCEPTS_CONFIG_ENTRY = (
+    "config_entry" in signature(DataUpdateCoordinator.__init__).parameters
+)
 _T = TypeVar("_T")
 
 
@@ -57,11 +62,15 @@ class GrouwMowerCoordinator(DataUpdateCoordinator[MowerState]):
         name: str | None,
         pin: str = "",
     ) -> None:
+        entry_kwargs = (
+            {"config_entry": config_entry} if _COORDINATOR_ACCEPTS_CONFIG_ENTRY else {}
+        )
         super().__init__(
             hass,
             _LOGGER,
             name=f"{DOMAIN}-{address}",
             update_interval=DEFAULT_UPDATE_INTERVAL,
+            **entry_kwargs,
         )
         self.config_entry = config_entry
         self.address = address.upper()

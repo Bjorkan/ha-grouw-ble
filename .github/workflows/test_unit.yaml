@@ -41,3 +41,20 @@ jobs:
           uv run --locked python -m compileall -q
           custom_components/grouw_ble_mower
           tests
+
+  run-current-ha-tests:
+    name: Run current Home Assistant tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "requirements-ha.txt"
+
+      - name: Run official Home Assistant test suite
+        run: bash script/test-ha-current.sh

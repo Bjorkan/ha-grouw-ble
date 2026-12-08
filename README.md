@@ -105,8 +105,8 @@ not require a restart. Restart Home Assistant when prompted after updates.
 ### HACS (Home Assistant before 2026.11)
 
 HACS must already be installed in Home Assistant.
-**Grouw Mower 1.3.1 requires Home Assistant 2024.9 or later** because it uses
-the lawn-mower returning activity introduced in that release.
+**Grouw Mower 1.3.1 requires Home Assistant 2024.11 or later.** Earlier
+versions pin a Bluetooth retry library that is too old for pyGrouw 0.1.4.1.
 
 Open this repository in HACS:
 

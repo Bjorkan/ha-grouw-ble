@@ -42,9 +42,23 @@ Validation runs on both `push` and `pull_request`:
 `test_unit.yaml` installs locked dependencies with
 `uv sync --locked --no-build-package pygrouw`, runs Ruff and pytest, and
 compiles integration and tests. The dependency parity test requires the imported
-pyGrouw package and its installed distribution to match the exact manifest pin. The CI environment
-includes `pytest-homeassistant-custom-component`, so HA setup/unload and config
-flow tests run there instead of being skipped.
+pyGrouw package and its installed distribution to match the exact manifest pin.
+
+Two Home Assistant test environments run the integration and its real setup,
+unload and flow fixtures:
+
+- The existing locked suite uses `pytest-homeassistant-custom-component`.
+- The isolated current lane uses the official `pytest-homeassistant[bluetooth]`
+  pin in `requirements-ha.txt`, initially Home Assistant Core 2026.12.1.
+  Renovate proposes fresh versions for review; the lane is reproducible and is
+  not a floating install. The lane also installs the exact pyGrouw wheel from
+  the integration manifest.
+
+Reproduce the current lane with `bash script/test-ha-current.sh`. The test
+suite includes a constructor regression for the Home Assistant 2024.9 API
+shape; the full suite is not run at the HACS minimum. The advertised HACS
+minimum is Home Assistant 2024.11, because pyGrouw 0.1.4.1 requires
+`bleak-retry-connector>=3.6.0` and Core 2024.9–2024.10 pin 3.5.0.
 
 `validate_hassfest.yaml` runs Home Assistant's custom-component metadata validation.
 Treat hassfest failures as blocking unless the issue is clearly temporary
