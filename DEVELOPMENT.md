@@ -93,6 +93,16 @@ The app writes and subscribes to characteristic:
 - Put user-facing text in `translations/`. This repo also has `strings.json`
   for service metadata.
 
+## pyGrouw Release Compatibility
+
+Home Assistant installs the exact pyGrouw requirement in the integration
+manifest. Set the same exact pin in the dev dependency group in
+`pyproject.toml`, refresh `uv.lock`, and bump the integration version when
+changing the runtime pin. Review the pyGrouw release notes and run the locked
+integration suite with the published wheel before merging an upgrade. Renovate
+groups the two requirements into one PR and must not automerge it. Home
+Assistant diagnostics include the installed distribution version.
+
 ## BLE Runtime Decisions
 
 - Normal polling and controls use `pygrouw`, which owns the HCI-confirmed DYM

@@ -9,10 +9,11 @@ Last updated: 2026-07-15.
 Run these before handing off changes:
 
 ```bash
-ruff check .
-ruff format --check .
-pytest -q -p no:cacheprovider
-python3 -m compileall -q custom_components/grouw_ble_mower tests
+uv sync --locked --no-build-package pygrouw
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pytest -q -p no:cacheprovider
+uv run --locked python -m compileall -q custom_components/grouw_ble_mower tests
 find custom_components tests -type d -name __pycache__ -prune -exec rm -rf {} +
 rm -rf .pytest_cache .ruff_cache
 ```
@@ -21,10 +22,10 @@ rm -rf .pytest_cache .ruff_cache
 
 ## Local Environment
 
-The lightweight local test environment may not include Home Assistant,
-`voluptuous`, `bleak`, or `pygrouw`. Tests that need those packages either use
-stubs from `tests/conftest.py`, load the sibling `../pyGrouw/src` checkout when
-present, or skip when the full Home Assistant test environment is missing.
+Use the locked environment above for the full suite. It tests the published
+pyGrouw wheel; a sibling source checkout is not loaded implicitly. Targeted
+local tests may use the Home Assistant stubs from `tests/conftest.py` or skip
+if their Home Assistant fixtures are not installed.
 
 The stubs are only for tests. Do not import them from production code.
 
@@ -38,8 +39,10 @@ Validation runs on both `push` and `pull_request`:
 .github/workflows/validate_hacs.yaml
 ```
 
-`test_unit.yaml` installs locked dependencies with `uv sync --locked`, runs
-Ruff lint and format checks, runs pytest, and compiles integration and tests. The CI environment
+`test_unit.yaml` installs locked dependencies with
+`uv sync --locked --no-build-package pygrouw`, runs Ruff and pytest, and
+compiles integration and tests. The dependency parity test requires the imported
+pyGrouw package and its installed distribution to match the exact manifest pin. The CI environment
 includes `pytest-homeassistant-custom-component`, so HA setup/unload and config
 flow tests run there instead of being skipped.
 
@@ -58,6 +61,8 @@ act -j validate-with-hacs -P ubuntu-latest=catthehacker/ubuntu:act-latest
 ## Test Files
 
 ```text
+tests/test_dependency_parity.py  Exact manifest pin, dev pin, and installed wheel
+tests/test_diagnostics.py      Installed pyGrouw version in diagnostics
 tests/test_config_flow.py      Manual setup, PIN validation, discovery forms
 tests/test_coordinator.py      Polling, commands, cooldowns, reauth mapping
 tests/test_entity_availability.py  Status/settings-backed entity availability

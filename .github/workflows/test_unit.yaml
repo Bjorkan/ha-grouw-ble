@@ -25,7 +25,7 @@ jobs:
         run: uv python install
 
       - name: Install dependencies
-        run: uv sync --locked
+        run: uv sync --locked --no-build-package pygrouw
 
       - name: Run Ruff lint checks
         run: uv run --locked ruff check .
